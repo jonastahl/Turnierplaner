@@ -1,6 +1,5 @@
 import { createApp } from "vue"
 import App from "./App.vue"
-import * as VueRouter from "vue-router"
 
 import { settings } from "@/settings"
 
@@ -9,7 +8,6 @@ import VueAxios from "vue-axios"
 import axios from "axios"
 
 import { access_token } from "@/security/AuthService"
-import routes from "./routes"
 /* Primevue components*/
 import PrimeVue from "primevue/config"
 import ToastService from "primevue/toastservice"
@@ -29,6 +27,8 @@ import "./style.css"
 import { VueQueryPlugin, VueQueryPluginOptions } from "@tanstack/vue-query"
 import ConfirmDialog from "primevue/confirmdialog"
 import i18n from "@/i18n"
+
+import router from "@/routing/router"
 
 axios.defaults.baseURL = settings.BACKEND
 
@@ -53,11 +53,6 @@ axios.interceptors.response.use(
 
 /* add font awesome icon component */
 const app = createApp(App)
-
-const router = VueRouter.createRouter({
-	history: VueRouter.createWebHistory(),
-	routes,
-})
 
 const vueQueryPluginOptions: VueQueryPluginOptions = {
 	queryClientConfig: {
@@ -88,5 +83,3 @@ app
 	.directive("focustrap", FocusTrap)
 	.use(VueQueryPlugin, vueQueryPluginOptions)
 	.mount("#app")
-
-export { router }

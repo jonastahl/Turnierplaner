@@ -39,7 +39,7 @@
 						<span>{{ t("settings.player") }}</span>
 						<Button
 							:label="t('player.action.create.label')"
-							@click="router.push({ name: Routes.CreatePlayer })"
+							@click="router.push({ name: Pages.CreatePlayer })"
 						/>
 					</div>
 				</template>
@@ -61,9 +61,10 @@ import { inject, ref, watch } from "vue"
 import SettingsPlayerVerify from "@/components/pages/settings/SettingsPlayerVerify.vue"
 import SettingsUser from "@/components/pages/settings/SettingsUser.vue"
 import SettingsPlayer from "@/components/pages/settings/SettingsPlayer.vue"
-import { router } from "@/main"
 import Button from "primevue/button"
-import { Routes } from "@/pages"
+import { Pages } from "@/routing/pages"
+
+import router from "@/routing/router"
 
 const { t } = useI18n()
 
@@ -76,7 +77,7 @@ watch(
 	() => {
 		if (!isLoggedIn.value || (isDirector.value && !directorSuccess.value))
 			router.push({
-				name: Routes.Tournaments,
+				name: Pages.Tournaments,
 			})
 	},
 	{ immediate: true },

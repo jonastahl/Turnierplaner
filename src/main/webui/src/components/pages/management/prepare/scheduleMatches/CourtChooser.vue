@@ -16,7 +16,7 @@
 				<Button
 					class="mt-2"
 					:label="t('general.settings')"
-					@click="router.push({ name: Routes.Settings })"
+					@click="router.push({ name: Pages.Settings })"
 				/>
 			</template>
 			<template v-else>
@@ -34,7 +34,7 @@ import { useI18n } from "vue-i18n"
 import { getIsAdmin } from "@/backend/security"
 import { useRouter } from "vue-router"
 
-import { Routes } from "@/pages"
+import { Pages } from "@/routing/pages"
 
 const { t } = useI18n()
 const router = useRouter()

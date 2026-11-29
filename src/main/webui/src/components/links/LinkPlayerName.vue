@@ -11,7 +11,7 @@
 import { Player } from "@/interfaces/player"
 import { computed } from "vue"
 import LinkStub from "@/components/links/LinkStub.vue"
-import { Routes } from "@/pages"
+import { Pages } from "@/routing/pages"
 
 const props = withDefaults(
 	defineProps<{
@@ -37,7 +37,7 @@ const firstShort = computed(() => {
 const routeTarget = computed(() => {
 	if (props.player) {
 		return {
-			name: Routes.PlayerOverview,
+			name: Pages.PlayerOverview,
 			params: {
 				playerId: props.player.id,
 			},

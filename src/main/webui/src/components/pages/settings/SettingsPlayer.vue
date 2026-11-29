@@ -61,9 +61,10 @@ import { useI18n } from "vue-i18n"
 import { Player } from "@/interfaces/player"
 import { Sex } from "@/interfaces/competition"
 import LinkPlayerName from "@/components/links/LinkPlayerName.vue"
-import { router } from "@/main"
 
-import { Routes } from "@/pages"
+import { Pages } from "@/routing/pages"
+
+import router from "@/routing/router"
 
 const { t } = useI18n()
 const toast = useToast()
@@ -88,7 +89,7 @@ const { data: playerPage, isLoading: isLoading } = findPlayers(
 
 function edit(player: Player) {
 	router.push({
-		name: Routes.UpdatePlayer,
+		name: Pages.UpdatePlayer,
 		params: {
 			playerId: player.id,
 		},

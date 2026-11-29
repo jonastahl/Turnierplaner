@@ -6,7 +6,7 @@
 
 <script setup lang="ts">
 import { computed } from "vue"
-import { Routes } from "@/pages"
+import { Pages } from "@/routing/pages"
 
 const props = defineProps<{
 	tournament?: string
@@ -15,7 +15,7 @@ const props = defineProps<{
 const routeTarget = computed(() => {
 	if (props.tournament) {
 		return {
-			name: Routes.Competitions,
+			name: Pages.Competitions,
 			params: {
 				tourId: props.tournament,
 			},

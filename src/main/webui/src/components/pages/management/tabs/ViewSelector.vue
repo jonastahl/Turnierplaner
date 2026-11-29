@@ -20,7 +20,7 @@ import { useToast } from "primevue/usetoast"
 import { TabMenuChangeEvent } from "primevue/tabmenu"
 import { getCompetitionsList } from "@/backend/competition"
 
-import { Routes } from "@/pages"
+import { Pages } from "@/routing/pages"
 
 const { t } = useI18n()
 
@@ -57,7 +57,7 @@ function tabChange(event: TabMenuChangeEvent) {
 	let comp = null
 	if (event.index == menuComps.value.length - 1) {
 		router.push({
-			name: Routes.CreateCompetition,
+			name: Pages.CreateCompetition,
 			params: {
 				tourId: route.params.tourId,
 			},
@@ -71,7 +71,7 @@ function tabChange(event: TabMenuChangeEvent) {
 			]
 	}
 	router.push({
-		name: <Routes>route.meta.managepage,
+		name: <Pages>route.meta.managepage,
 		params: {
 			compId: comp?.name,
 		},

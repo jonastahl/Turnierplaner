@@ -39,7 +39,7 @@
 						:label="t('general.action.prepare')"
 						@click="
 							router.push({
-								name: Routes.ManagePrepare,
+								name: Pages.ManagePrepare,
 								params: { tourId: route.params.tourId, compId: comp.name },
 							})
 						"
@@ -86,7 +86,7 @@ import { useToast } from "primevue/usetoast"
 import ViewPrepareSteps from "@/components/pages/management/prepare/ViewPrepareSteps.vue"
 import { Progress, progressOrder } from "@/interfaces/competition"
 import { useConfirm } from "primevue/useconfirm"
-import { Routes } from "@/pages"
+import { Pages } from "@/routing/pages"
 
 const route = useRoute()
 const router = useRouter()
@@ -104,7 +104,7 @@ function editSchedule(compName: string) {
 	reopenSchedule(compName, {
 		onSuccess() {
 			router.push({
-				name: Routes.ManagePrepare,
+				name: Pages.ManagePrepare,
 				params: { tourId: route.params.tourId, compId: compName },
 			})
 		},

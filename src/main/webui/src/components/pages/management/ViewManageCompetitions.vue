@@ -27,7 +27,7 @@ import { useI18n } from "vue-i18n"
 import { useToast } from "primevue/usetoast"
 import { Progress } from "@/interfaces/competition"
 import { getIsDirector } from "@/backend/security"
-import { Routes } from "@/pages"
+import { Pages } from "@/routing/pages"
 
 const route = useRoute()
 const router = useRouter()
@@ -42,7 +42,7 @@ watch(
 	() => {
 		if (!isLoggedIn.value || (isDirector.value && !directorSuccess.value))
 			router.push({
-				name: Routes.Tournaments,
+				name: Pages.Tournaments,
 			})
 	},
 	{ immediate: true },
@@ -51,13 +51,13 @@ watch(
 watch(
 	route,
 	() => {
-		if (route.name === Routes.ManageCompetition) {
+		if (route.name === Pages.ManageCompetition) {
 			router.replace({
 				name: !competitions.value?.length
-					? Routes.ManageSettings
+					? Pages.ManageSettings
 					: competitions.value?.every((comp) => comp.cProgress == Progress.DONE)
-						? Routes.ManageExecution
-						: Routes.ManagePrepare,
+						? Pages.ManageExecution
+						: Pages.ManagePrepare,
 			})
 		}
 	},

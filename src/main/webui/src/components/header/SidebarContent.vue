@@ -33,11 +33,12 @@
 <script setup lang="ts">
 import { auth } from "@/security/AuthService"
 import { inject, ref, watch } from "vue"
-import { router } from "@/main"
 import { useI18n } from "vue-i18n"
 import { useSaveLanguage } from "@/backend/config"
 
-import { Routes } from "@/pages"
+import { Pages } from "@/routing/pages"
+
+import router from "@/routing/router"
 
 const currentUser = ref<string>("")
 const isLoggedIn = inject("loggedIn", ref(false))
@@ -47,7 +48,7 @@ const { mutate: saveLanguage } = useSaveLanguage(isLoggedIn)
 
 function settings() {
 	router.push({
-		name: Routes.Settings,
+		name: Pages.Settings,
 	})
 }
 

@@ -1,93 +1,93 @@
-import { Routes } from "@/pages"
+import { Pages } from "@/routing/pages"
 
 export default [
 	{
 		path: "/",
-		name: Routes.Tournaments,
+		name: Pages.Tournaments,
 		component: () => import("@/components/pages/home/ViewTournaments.vue"),
 	},
 	{
 		path: "/settings",
-		name: Routes.Settings,
+		name: Pages.Settings,
 		component: () => import("@/components/pages/settings/ViewSettings.vue"),
 	},
 	{
 		path: "/createTournament",
-		name: Routes.CreateTournament,
+		name: Pages.CreateTournament,
 		component: () =>
 			import("@/components/pages/tournament/ViewCreateTournament.vue"),
 	},
 	{
 		path: "/tournament/:tourId",
-		name: Routes.Competitions,
+		name: Pages.Competitions,
 		component: () =>
 			import("@/components/pages/tournament/ViewCompetitions.vue"),
 	},
 	{
 		path: "/tournament/:tourId/createCompetition",
-		name: Routes.CreateCompetition,
+		name: Pages.CreateCompetition,
 		component: () =>
 			import("@/components/pages/competition/ViewCreateCompetition.vue"),
 	},
 	{
 		path: "/tournament/:tourId/overview",
-		name: Routes.MatchesOverview,
+		name: Pages.MatchesOverview,
 		component: () =>
 			import("@/components/pages/matches/ViewTournamentMatches.vue"),
 	},
 	{
 		path: "/tournament/:tourId/competition/:compId",
-		name: Routes.Competition,
+		name: Pages.Competition,
 		component: () =>
 			import("@/components/pages/competition/ViewCompetition.vue"),
 	},
 	{
 		path: "/tournament/:tourId/manage",
-		name: Routes.ManageCompetition,
+		name: Pages.ManageCompetition,
 		component: () =>
 			import("@/components/pages/management/ViewManageCompetitions.vue"),
 		children: [
 			{
 				path: "settings/:compId?",
-				name: Routes.ManageSettings,
+				name: Pages.ManageSettings,
 				component: () =>
 					import("@/components/pages/management/settings/ViewSettings.vue"),
 				meta: {
 					overview: "tournament.label",
 					compSelector: true,
-					managesel: Routes.ManageSettings,
-					managepage: Routes.ManageSettings,
+					managesel: Pages.ManageSettings,
+					managepage: Pages.ManageSettings,
 				},
 			},
 			{
 				path: "prepare/:compId?",
-				name: Routes.ManagePrepare,
+				name: Pages.ManagePrepare,
 				component: () =>
 					import("@/components/pages/management/prepare/ViewPrepareMatches.vue"),
 				meta: {
 					overview: "general.overview",
 					compSelector: true,
-					managesel: Routes.ManagePrepare,
-					managepage: Routes.ManagePrepare,
+					managesel: Pages.ManagePrepare,
+					managepage: Pages.ManagePrepare,
 				},
 				children: [
 					{
 						path: "editTeams",
-						name: Routes.EditTeams,
+						name: Pages.EditTeams,
 						component: () =>
 							import("@/components/pages/management/prepare/editTeams/ViewEditTeams.vue"),
 						meta: { step: 1, reset: true },
 					},
 					{
 						path: "assignMatches",
-						name: Routes.AssignMatches,
+						name: Pages.AssignMatches,
 						component: () =>
 							import("@/components/pages/management/prepare/assignMatches/ViewAssignMatches.vue"),
 						meta: { step: 2, reset: true },
 					},
 					{
 						path: "scheduleMatches",
-						name: Routes.ScheduleMatches,
+						name: Pages.ScheduleMatches,
 						component: () =>
 							import("@/components/pages/management/prepare/scheduleMatches/ViewScheduleMatches.vue"),
 						meta: { step: 3, reset: false },
@@ -100,27 +100,27 @@ export default [
 					import("@/components/pages/management/execution/ViewExecution.vue"),
 				meta: {
 					compSelector: false,
-					managesel: Routes.ManageExecution,
-					executionsel: Routes.ManageExecution,
+					managesel: Pages.ManageExecution,
+					executionsel: Pages.ManageExecution,
 					executionMenu: true,
 				},
 				children: [
 					{
 						path: "calendar/:compId?",
-						name: Routes.ManageExecution,
+						name: Pages.ManageExecution,
 						meta: {
-							executionsel: Routes.ManageExecution,
+							executionsel: Pages.ManageExecution,
 						},
 						component: () =>
 							import("@/components/pages/management/execution/calendar/ViewExecutionCalendar.vue"),
 					},
 					{
 						path: "plans/:compId?",
-						name: Routes.ManageExecutionPlans,
+						name: Pages.ManageExecutionPlans,
 						meta: {
 							compSelector: true,
-							executionsel: Routes.ManageExecutionPlans,
-							managepage: Routes.ManageExecutionPlans,
+							executionsel: Pages.ManageExecutionPlans,
+							managepage: Pages.ManageExecutionPlans,
 						},
 						component: () =>
 							import("@/components/pages/management/execution/ViewExecutionPlans.vue"),
@@ -131,22 +131,22 @@ export default [
 	},
 	{
 		path: "/player/registration",
-		name: Routes.CreatePlayer,
+		name: Pages.CreatePlayer,
 		component: () => import("@/components/pages/player/ViewCreatePlayer.vue"),
 	},
 	{
 		path: "/player/update/:playerId",
-		name: Routes.UpdatePlayer,
+		name: Pages.UpdatePlayer,
 		component: () => import("@/components/pages/player/ViewPlayerUpdate.vue"),
 	},
 	{
 		path: "/verification",
-		name: Routes.PlayerVerified,
+		name: Pages.PlayerVerified,
 		component: () => import("@/components/pages/player/ViewVerification.vue"),
 	},
 	{
 		path: "/player/overview/:playerId",
-		name: Routes.PlayerOverview,
+		name: Pages.PlayerOverview,
 		component: () => import("@/components/pages/player/ViewPlayerOverview.vue"),
 	},
 ]

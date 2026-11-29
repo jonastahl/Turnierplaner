@@ -24,7 +24,6 @@
 </template>
 
 <script lang="ts" setup>
-import { router } from "@/main"
 import { ref } from "vue"
 import { useRoute } from "vue-router"
 import FormCompetition from "@/components/pages/forms/FormCompetition.vue"
@@ -33,7 +32,9 @@ import { CompetitionServer, CompetitionDefault } from "@/interfaces/competition"
 import { useToast } from "primevue/usetoast"
 import { useAddCompetition } from "@/backend/competition"
 
-import { Routes } from "@/pages"
+import { Pages } from "@/routing/pages"
+
+import router from "@/routing/router"
 
 const { t } = useI18n()
 const toast = useToast()
@@ -44,7 +45,7 @@ const form = ref<InstanceType<typeof FormCompetition> | null>(null)
 const { mutate } = useAddCompetition(route, t, toast, {
 	suc: () => {
 		router.push({
-			name: Routes.Competitions,
+			name: Pages.Competitions,
 			params: { tourId: route.params.tourId },
 		})
 	},

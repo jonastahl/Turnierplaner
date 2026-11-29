@@ -72,9 +72,10 @@ import { getTournamentDetails } from "@/backend/tournament"
 import { AnnotatedMatch } from "@/interfaces/match"
 import DialogResetProgress from "@/components/pages/management/prepare/DialogResetProgress.vue"
 import NavigationButtons from "@/components/pages/management/prepare/components/NavigationButtons.vue"
-import { router } from "@/main"
 
-import { Routes } from "@/pages"
+import { Pages } from "@/routing/pages"
+
+import router from "@/routing/router"
 
 const route = useRoute()
 const { t } = useI18n()
@@ -133,7 +134,7 @@ function save(notify: boolean, complete = false) {
 			onSuccess() {
 				if (complete) {
 					router.push({
-						name: Routes.ManagePrepare,
+						name: Pages.ManagePrepare,
 					})
 				}
 			},

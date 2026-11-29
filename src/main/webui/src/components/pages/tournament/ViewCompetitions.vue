@@ -71,12 +71,12 @@
 					v-if="openRegistration"
 					class="button"
 					:label="t('player.action.create.label') + ' >>'"
-					@click="router.push({ name: Routes.CreatePlayer })"
+					@click="router.push({ name: Pages.CreatePlayer })"
 				/>
 				<Button
 					class="button"
 					:label="t('general.matches.label') + ' >>'"
-					@click="router.push({ name: Routes.MatchesOverview })"
+					@click="router.push({ name: Pages.MatchesOverview })"
 				/>
 			</div>
 		</div>
@@ -88,7 +88,6 @@ import Item from "./ItemCompetition.vue"
 import { inject, ref, watch } from "vue"
 import { useRoute } from "vue-router"
 import AddItem from "@/components/items/ItemAdd.vue"
-import { router } from "@/main"
 import { useI18n } from "vue-i18n"
 import Button from "primevue/button"
 import Timeline from "primevue/timeline"
@@ -97,7 +96,9 @@ import { getTournamentDetails } from "@/backend/tournament"
 import { useToast } from "primevue/usetoast"
 import { getCompetitionsList } from "@/backend/competition"
 
-import { Routes } from "@/pages"
+import { Pages } from "@/routing/pages"
+
+import router from "@/routing/router"
 
 const { t } = useI18n()
 const toast = useToast()
@@ -172,7 +173,7 @@ function formatDate(d: Date) {
 
 function selected(competition: string) {
 	router.push({
-		name: Routes.Competition,
+		name: Pages.Competition,
 		params: { tourId: route.params.tourId, compId: competition },
 	})
 }
@@ -180,21 +181,21 @@ function selected(competition: string) {
 function gotoManage() {
 	if (competitions.value)
 		router.push({
-			name: Routes.ManageCompetition,
+			name: Pages.ManageCompetition,
 			params: { tourId: route.params.tourId },
 		})
 }
 
 function settingsItem(competition: string) {
 	router.push({
-		name: Routes.ManageSettings,
+		name: Pages.ManageSettings,
 		params: { tourId: route.params.tourId, compId: competition },
 	})
 }
 
 function addCompetition() {
 	router.push({
-		name: Routes.CreateCompetition,
+		name: Pages.CreateCompetition,
 		params: { tourId: route.params.tourId },
 	})
 }

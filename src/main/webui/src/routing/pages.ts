@@ -1,4 +1,4 @@
-export enum Routes {
+export enum Pages {
 	Tournaments = "tournaments",
 	Settings = "settings",
 	CreateTournament = "createTournament",

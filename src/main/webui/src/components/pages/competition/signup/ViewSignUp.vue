@@ -33,7 +33,7 @@
 						<Button
 							class="col-6"
 							:label="t('player.action.create.label')"
-							@click="router.push({ name: Routes.CreatePlayer })"
+							@click="router.push({ name: Pages.CreatePlayer })"
 						/>
 					</div>
 					<divider />
@@ -54,10 +54,11 @@ import ViewTable from "@/components/pages/competition/signup/ViewTable.vue"
 import ViewSignUpForm from "@/components/pages/competition/signup/ViewSignUpForm.vue"
 import { Competition } from "@/interfaces/competition"
 import { useI18n } from "vue-i18n"
-import { router } from "@/main"
 import Button from "primevue/button"
 
-import { Routes } from "@/pages"
+import { Pages } from "@/routing/pages"
+
+import router from "@/routing/router"
 
 const { t } = useI18n()
 

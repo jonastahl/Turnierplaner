@@ -37,13 +37,14 @@
 </template>
 
 <script lang="ts" setup>
-import { router } from "@/main"
 import { useI18n } from "vue-i18n"
 import { useRoute } from "vue-router"
 import { getConfig } from "@/backend/config"
 import { inject, ref } from "vue"
 
-import { Routes } from "@/pages"
+import { Pages } from "@/routing/pages"
+
+import router from "@/routing/router"
 
 const route = useRoute()
 const { t } = useI18n()
@@ -52,18 +53,18 @@ const isLoggedIn = inject("loggedIn", ref(false))
 const { data: config } = getConfig(isLoggedIn)
 
 function toHome() {
-	router.push({ name: Routes.Tournaments })
+	router.push({ name: Pages.Tournaments })
 }
 
 function toTournament() {
 	router.push({
-		name: Routes.Competitions,
+		name: Pages.Competitions,
 	})
 }
 
 function toCompetition() {
 	router.push({
-		name: Routes.Competition,
+		name: Pages.Competition,
 	})
 }
 </script>

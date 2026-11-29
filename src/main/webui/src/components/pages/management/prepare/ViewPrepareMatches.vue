@@ -48,7 +48,7 @@ import { useToast } from "primevue/usetoast"
 import { Progress, progressOrder } from "@/interfaces/competition"
 import DialogResetProgress from "@/components/pages/management/prepare/DialogResetProgress.vue"
 
-import { Routes } from "@/pages"
+import { Pages } from "@/routing/pages"
 
 const route = useRoute()
 const router = useRouter()
@@ -67,17 +67,17 @@ watch(
 		switch (competition.value.cProgress) {
 			case Progress.TEAMS:
 				router.replace({
-					name: Routes.EditTeams,
+					name: Pages.EditTeams,
 				})
 				break
 			case Progress.GAMES:
 				router.replace({
-					name: Routes.AssignMatches,
+					name: Pages.AssignMatches,
 				})
 				break
 			case Progress.SCHEDULING:
 				router.replace({
-					name: Routes.ScheduleMatches,
+					name: Pages.ScheduleMatches,
 				})
 				break
 		}

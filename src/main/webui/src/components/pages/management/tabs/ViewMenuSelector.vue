@@ -19,7 +19,7 @@ import { ref, watch } from "vue"
 import { useI18n } from "vue-i18n"
 import { TabMenuChangeEvent } from "primevue/tabmenu"
 
-import { Routes } from "@/pages"
+import { Pages } from "@/routing/pages"
 
 const { t } = useI18n()
 
@@ -31,17 +31,17 @@ const menuComps = [
 	{
 		label: "general.settings",
 		icon: "pi pi-cog",
-		route: Routes.ManageSettings,
+		route: Pages.ManageSettings,
 	},
 	{
 		label: "competition.manage.views.preparation",
 		icon: "pi pi-hammer",
-		route: Routes.ManagePrepare,
+		route: Pages.ManagePrepare,
 	},
 	{
 		label: "competition.manage.views.execution",
 		icon: "pi pi-wave-pulse",
-		route: Routes.ManageExecution,
+		route: Pages.ManageExecution,
 	},
 ]
 

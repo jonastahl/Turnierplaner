@@ -29,11 +29,12 @@
 import HeaderRightContent from "./HeaderRightContent.vue"
 import SidebarContent from "./SidebarContent.vue"
 import { inject, ref } from "vue"
-import { router } from "@/main"
 import { getConfig } from "@/backend/config"
 import { useI18n } from "vue-i18n"
 
-import { Routes } from "@/pages"
+import { Pages } from "@/routing/pages"
+
+import router from "@/routing/router"
 
 const { t } = useI18n()
 
@@ -48,7 +49,7 @@ window.addEventListener("resize", () => {
 })
 
 function toHome() {
-	router.push({ name: Routes.Tournaments })
+	router.push({ name: Pages.Tournaments })
 }
 </script>
 

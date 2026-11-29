@@ -12,7 +12,7 @@ import { ref, watch } from "vue"
 import { useI18n } from "vue-i18n"
 import { TabMenuChangeEvent } from "primevue/tabmenu"
 
-import { Routes } from "@/pages"
+import { Pages } from "@/routing/pages"
 
 const { t } = useI18n()
 
@@ -24,12 +24,12 @@ const menuComps = [
 	{
 		label: t("general.time.calendar"),
 		icon: "pi pi-calendar-clock",
-		route: Routes.ManageExecution,
+		route: Pages.ManageExecution,
 	},
 	{
 		label: t("general.gameplans"),
 		icon: "pi pi-sitemap",
-		route: Routes.ManageExecutionPlans,
+		route: Pages.ManageExecutionPlans,
 	},
 ]
 

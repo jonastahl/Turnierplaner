@@ -19,14 +19,15 @@
 </template>
 
 <script lang="ts" setup>
-import { router } from "@/main"
 import { useToast } from "primevue/usetoast"
 import FormTournament from "@/components/pages/forms/FormTournament.vue"
 import { TournamentServer } from "@/interfaces/tournament"
 import { useI18n } from "vue-i18n"
 import { useAddTournament } from "@/backend/tournament"
 import { ref } from "vue"
-import { Routes } from "@/pages"
+import { Pages } from "@/routing/pages"
+
+import router from "@/routing/router"
 
 const { t } = useI18n()
 const toast = useToast()
@@ -36,7 +37,7 @@ const { mutate } = useAddTournament(t, toast, {
 	suc: () => {
 		if (!tourName) return
 		router.push({
-			name: Routes.Competitions,
+			name: Pages.Competitions,
 			params: { tourId: tourName },
 		})
 	},

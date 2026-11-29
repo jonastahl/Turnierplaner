@@ -27,13 +27,14 @@
 import { inject, ref } from "vue"
 import Item from "./ItemTournament.vue"
 import AddItem from "../../items/ItemAdd.vue"
-import { router } from "@/main"
 import { useI18n } from "vue-i18n"
 import { getIsDirector } from "@/backend/security"
 import { getTournamentList } from "@/backend/tournament"
 import { useToast } from "primevue/usetoast"
 
-import { Routes } from "@/pages"
+import { Pages } from "@/routing/pages"
+
+import router from "@/routing/router"
 
 const { t } = useI18n()
 const toast = useToast()
@@ -48,20 +49,20 @@ const {
 
 function selected(tournament: string) {
 	router.push({
-		name: Routes.Competitions,
+		name: Pages.Competitions,
 		params: { tourId: tournament },
 	})
 }
 
 function settingsItem(tournament: string) {
 	router.push({
-		name: Routes.ManageSettings,
+		name: Pages.ManageSettings,
 		params: { tourId: tournament },
 	})
 }
 
 function addTournament() {
-	router.push({ name: Routes.CreateTournament })
+	router.push({ name: Pages.CreateTournament })
 }
 </script>
 
