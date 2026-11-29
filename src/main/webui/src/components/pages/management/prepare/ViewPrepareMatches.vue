@@ -47,7 +47,8 @@ import { useI18n } from "vue-i18n"
 import { useToast } from "primevue/usetoast"
 import { Progress, progressOrder } from "@/interfaces/competition"
 import DialogResetProgress from "@/components/pages/management/prepare/DialogResetProgress.vue"
-import { Routes } from "@/routes"
+
+import { Routes } from "@/pages"
 
 const route = useRoute()
 const router = useRouter()

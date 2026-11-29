@@ -30,8 +30,8 @@ import { inject, ref, watch } from "vue"
 import { router } from "@/main"
 import { useI18n } from "vue-i18n"
 import { useSaveLanguage } from "@/backend/config"
-import { Routes } from "@/routes"
 import { getIsDirector } from "@/backend/security"
+import { Routes } from "@/pages"
 
 const currentUser = ref<string>("")
 const isLoggedIn = inject("loggedIn", ref(false))

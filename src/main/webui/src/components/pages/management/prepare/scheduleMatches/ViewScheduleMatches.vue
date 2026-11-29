@@ -73,7 +73,8 @@ import { AnnotatedMatch } from "@/interfaces/match"
 import DialogResetProgress from "@/components/pages/management/prepare/DialogResetProgress.vue"
 import NavigationButtons from "@/components/pages/management/prepare/components/NavigationButtons.vue"
 import { router } from "@/main"
-import { Routes } from "@/routes"
+
+import { Routes } from "@/pages"
 
 const route = useRoute()
 const { t } = useI18n()

@@ -33,7 +33,8 @@ import { inject, ref, watch } from "vue"
 import { useI18n } from "vue-i18n"
 import { getIsAdmin } from "@/backend/security"
 import { useRouter } from "vue-router"
-import { Routes } from "@/routes"
+
+import { Routes } from "@/pages"
 
 const { t } = useI18n()
 const router = useRouter()

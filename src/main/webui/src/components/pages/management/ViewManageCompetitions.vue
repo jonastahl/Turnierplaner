@@ -22,12 +22,12 @@ import ViewMenuSelector from "@/components/pages/management/tabs/ViewMenuSelecto
 import ViewExecutionMenuSelector from "@/components/pages/management/tabs/ViewExecutionMenuSelector.vue"
 import { inject, ref, watch } from "vue"
 import { useRoute, useRouter } from "vue-router"
-import { Routes } from "@/routes"
 import { getCompetitionsList } from "@/backend/competition"
 import { useI18n } from "vue-i18n"
 import { useToast } from "primevue/usetoast"
 import { Progress } from "@/interfaces/competition"
 import { getIsDirector } from "@/backend/security"
+import { Routes } from "@/pages"
 
 const route = useRoute()
 const router = useRouter()

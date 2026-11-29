@@ -96,7 +96,8 @@ import { getCanEdit } from "@/backend/security"
 import { getTournamentDetails } from "@/backend/tournament"
 import { useToast } from "primevue/usetoast"
 import { getCompetitionsList } from "@/backend/competition"
-import { Routes } from "@/routes"
+
+import { Routes } from "@/pages"
 
 const { t } = useI18n()
 const toast = useToast()

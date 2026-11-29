@@ -5,8 +5,8 @@
 </template>
 
 <script setup lang="ts">
-import { Routes } from "@/routes"
 import { computed } from "vue"
+import { Routes } from "@/pages"
 
 const props = defineProps<{
 	tournament?: string

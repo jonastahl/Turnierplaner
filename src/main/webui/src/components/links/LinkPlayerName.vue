@@ -10,8 +10,8 @@
 <script setup lang="ts">
 import { Player } from "@/interfaces/player"
 import { computed } from "vue"
-import { Routes } from "@/routes"
 import LinkStub from "@/components/links/LinkStub.vue"
+import { Routes } from "@/pages"
 
 const props = withDefaults(
 	defineProps<{

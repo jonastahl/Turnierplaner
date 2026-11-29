@@ -42,7 +42,8 @@ import { useI18n } from "vue-i18n"
 import { useRoute } from "vue-router"
 import { getConfig } from "@/backend/config"
 import { inject, ref } from "vue"
-import { Routes } from "@/routes"
+
+import { Routes } from "@/pages"
 
 const route = useRoute()
 const { t } = useI18n()

@@ -85,8 +85,8 @@ import { inject, ref } from "vue"
 import { useToast } from "primevue/usetoast"
 import ViewPrepareSteps from "@/components/pages/management/prepare/ViewPrepareSteps.vue"
 import { Progress, progressOrder } from "@/interfaces/competition"
-import { Routes } from "@/routes"
 import { useConfirm } from "primevue/useconfirm"
+import { Routes } from "@/pages"
 
 const route = useRoute()
 const router = useRouter()

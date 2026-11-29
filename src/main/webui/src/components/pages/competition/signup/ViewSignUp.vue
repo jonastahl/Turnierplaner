@@ -56,7 +56,8 @@ import { Competition } from "@/interfaces/competition"
 import { useI18n } from "vue-i18n"
 import { router } from "@/main"
 import Button from "primevue/button"
-import { Routes } from "@/routes"
+
+import { Routes } from "@/pages"
 
 const { t } = useI18n()
 

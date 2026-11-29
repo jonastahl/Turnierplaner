@@ -25,8 +25,8 @@ import FormTournament from "@/components/pages/forms/FormTournament.vue"
 import { TournamentServer } from "@/interfaces/tournament"
 import { useI18n } from "vue-i18n"
 import { useAddTournament } from "@/backend/tournament"
-import { Routes } from "@/routes"
 import { ref } from "vue"
+import { Routes } from "@/pages"
 
 const { t } = useI18n()
 const toast = useToast()

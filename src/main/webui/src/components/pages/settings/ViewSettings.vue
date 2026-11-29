@@ -62,8 +62,8 @@ import SettingsPlayerVerify from "@/components/pages/settings/SettingsPlayerVeri
 import SettingsUser from "@/components/pages/settings/SettingsUser.vue"
 import SettingsPlayer from "@/components/pages/settings/SettingsPlayer.vue"
 import { router } from "@/main"
-import { Routes } from "@/routes"
 import Button from "primevue/button"
+import { Routes } from "@/pages"
 
 const { t } = useI18n()
 

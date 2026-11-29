@@ -62,7 +62,8 @@ import { Player } from "@/interfaces/player"
 import { Sex } from "@/interfaces/competition"
 import LinkPlayerName from "@/components/links/LinkPlayerName.vue"
 import { router } from "@/main"
-import { Routes } from "@/routes"
+
+import { Routes } from "@/pages"
 
 const { t } = useI18n()
 const toast = useToast()

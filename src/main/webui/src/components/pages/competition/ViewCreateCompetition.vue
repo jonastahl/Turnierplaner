@@ -32,7 +32,8 @@ import { useI18n } from "vue-i18n"
 import { CompetitionServer, CompetitionDefault } from "@/interfaces/competition"
 import { useToast } from "primevue/usetoast"
 import { useAddCompetition } from "@/backend/competition"
-import { Routes } from "@/routes"
+
+import { Routes } from "@/pages"
 
 const { t } = useI18n()
 const toast = useToast()

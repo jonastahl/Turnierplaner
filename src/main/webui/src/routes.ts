@@ -1,25 +1,4 @@
-export enum Routes {
-	Tournaments = "tournaments",
-	Settings = "settings",
-	CreateTournament = "createTournament",
-	Competitions = "competitions",
-	CreateCompetition = "createCompetition",
-	MatchesOverview = "matchesOverview",
-	Competition = "competition",
-	ManageCompetition = "manageCompetition",
-	ManageSettings = "manageSettings",
-	ManagePrepare = "managePrepare",
-	EditTeams = "editTeams",
-	AssignMatches = "assignMatches",
-	ScheduleMatches = "scheduleMatches",
-	ManageExecution = "manageExecution",
-	ManageExecutionPlans = "manageExecutionPlans",
-	CreatePlayer = "createPlayer",
-	UpdatePlayer = "updatePlayer",
-	PlayerVerified = "playerVerified",
-	PlayerOverview = "playerOverview",
-	Impressum = "impressum",
-}
+import { Routes } from "@/pages"
 
 export default [
 	{
