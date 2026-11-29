@@ -2,7 +2,8 @@ import { ToastServiceMethods } from "primevue/toastservice"
 import axios from "axios"
 import { PlayerRegistration } from "@/interfaces/player"
 import { useMutation } from "@tanstack/vue-query"
-import { TranslateFunction } from "@/main"
+
+import { TranslateFunction } from "@/i18n"
 
 export function useRegisterPlayer(
 	t: TranslateFunction,

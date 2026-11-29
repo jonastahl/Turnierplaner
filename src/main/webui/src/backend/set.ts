@@ -4,7 +4,8 @@ import axios from "axios"
 import { RouteLocationNormalizedLoaded } from "vue-router"
 import { ToastServiceMethods } from "primevue/toastservice"
 import { computed, Ref } from "vue"
-import { TranslateFunction } from "@/main"
+
+import { TranslateFunction } from "@/i18n"
 
 export function useUpdateSet(
 	route: RouteLocationNormalizedLoaded,

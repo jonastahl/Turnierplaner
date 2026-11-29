@@ -16,7 +16,8 @@ import { useMutation, useQuery, useQueryClient } from "@tanstack/vue-query"
 import { RouteLocationNormalizedLoaded } from "vue-router"
 import { Page } from "@/interfaces/general"
 import { Language } from "@/interfaces/competition"
-import { TranslateFunction } from "@/main"
+
+import { TranslateFunction } from "@/i18n"
 
 export function findCompPlayers(
 	search: Ref<string>,

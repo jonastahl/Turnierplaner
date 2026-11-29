@@ -13,7 +13,8 @@ import { computed, ref, Ref } from "vue"
 import { v4 as uuidv4 } from "uuid"
 import { CompType } from "@/interfaces/competition"
 import { knockoutTitle } from "@/components/pages/competition/results/knockout/KnockoutTitleGenerator"
-import { TranslateFunction } from "@/main"
+
+import { TranslateFunction } from "@/i18n"
 
 export function useUpdateMatches(
 	route: RouteLocationNormalizedLoaded,

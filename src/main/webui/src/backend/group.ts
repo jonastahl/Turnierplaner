@@ -10,7 +10,8 @@ import { ToastServiceMethods } from "primevue/toastservice"
 import { GroupsDivision } from "@/interfaces/competition"
 import { Team, teamClientToServer, teamServerToClient } from "@/interfaces/team"
 import { useMutation, useQuery, useQueryClient } from "@tanstack/vue-query"
-import { TranslateFunction } from "@/main"
+
+import { TranslateFunction } from "@/i18n"
 
 export function getGroup(
 	route: RouteLocationNormalizedLoaded,

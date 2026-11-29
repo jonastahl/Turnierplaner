@@ -16,7 +16,8 @@ import {
 	useQuery,
 	useQueryClient,
 } from "@tanstack/vue-query"
-import { TranslateFunction } from "@/main"
+
+import { TranslateFunction } from "@/i18n"
 
 export function getCompetitionsList(
 	route: RouteLocationNormalizedLoaded,

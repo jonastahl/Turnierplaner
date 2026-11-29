@@ -9,7 +9,8 @@ import {
 } from "@/interfaces/knockoutSystem"
 import { ToastServiceMethods } from "primevue/toastservice"
 import { useMutation, useQuery, useQueryClient } from "@tanstack/vue-query"
-import { TranslateFunction } from "@/main"
+
+import { TranslateFunction } from "@/i18n"
 
 export function getKnockout(
 	route: RouteLocationNormalizedLoaded,

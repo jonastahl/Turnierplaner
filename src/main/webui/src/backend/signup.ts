@@ -7,7 +7,8 @@ import { getCompetitionDetails } from "@/backend/competition"
 import { RouteLocationNormalizedLoaded } from "vue-router"
 import { computed, Ref } from "vue"
 import { useMutation, useQuery, useQueryClient } from "@tanstack/vue-query"
-import { TranslateFunction } from "@/main"
+
+import { TranslateFunction } from "@/i18n"
 
 export function getSignedUp(
 	route: RouteLocationNormalizedLoaded,

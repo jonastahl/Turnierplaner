@@ -1,6 +1,5 @@
 import { createApp } from "vue"
 import App from "./App.vue"
-import { createI18n } from "vue-i18n"
 import * as VueRouter from "vue-router"
 
 import { settings } from "@/settings"
@@ -10,8 +9,6 @@ import VueAxios from "vue-axios"
 import axios from "axios"
 
 import { access_token } from "@/security/AuthService"
-/* i18n */
-import languages from "./i18n"
 import routes from "./routes"
 /* Primevue components*/
 import PrimeVue from "primevue/config"
@@ -29,9 +26,9 @@ import "primeicons/primeicons.css"
 import "./style.css"
 
 /* yup validation */
-import { setLocale } from "yup"
 import { VueQueryPlugin, VueQueryPluginOptions } from "@tanstack/vue-query"
 import ConfirmDialog from "primevue/confirmdialog"
+import i18n from "@/i18n"
 
 axios.defaults.baseURL = settings.BACKEND
 
@@ -54,47 +51,12 @@ axios.interceptors.response.use(
 	},
 )
 
-const messages = languages
-
-export type MessageSchema = (typeof messages)["de"]
-export type AvailableLocales = keyof typeof messages
-
-const i18n = createI18n<[MessageSchema], AvailableLocales>({
-	locale: "de",
-	fallbackLocale: "en",
-	warnHtmlMessage: false,
-	missingWarn: true,
-	fallbackWarn: false,
-	messages,
-	legacy: false,
-})
-export default i18n
-export type TranslateFunction = typeof i18n.global.t
-
-declare module "vue-i18n" {
-	// eslint-disable-next-line @typescript-eslint/no-empty-object-type
-	export interface DefineLocaleMessage extends MessageSchema {}
-}
-
 /* add font awesome icon component */
 const app = createApp(App)
 
 const router = VueRouter.createRouter({
 	history: VueRouter.createWebHistory(),
 	routes,
-})
-
-setLocale({
-	// use constant translation keys for messages without values
-	mixed: {
-		default: "field_invalid",
-		required: "validation.required.general",
-	},
-	// use functions to generate an error object that includes the value from the schema
-	string: {
-		min: "validation.string.too_short",
-		max: "validation.string.too_long",
-	},
 })
 
 const vueQueryPluginOptions: VueQueryPluginOptions = {
